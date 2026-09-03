@@ -1100,28 +1100,6 @@
       loop();
     })();
 
-    // #2 - Glow orb breath: single slow pulse on load
-    (function() {
-      const orb = document.querySelector('.glow-orb');
-      if (!orb) return;
-      const duration = 5800;
-      const delay = 800;
-      let startTime = null;
-      function animate(ts) {
-        if (!startTime) startTime = ts;
-        const progress = Math.min((ts - startTime) / duration, 1);
-        // one sine arch: 0 -> 1 -> 0
-        const wave = Math.sin(progress * Math.PI);
-        const scale = 1 + wave * 0.14;
-        const opacity = 1 + wave * 0.55;
-        orb.style.transform = `scale(${scale.toFixed(4)})`;
-        orb.style.opacity = opacity.toFixed(4);
-        if (progress < 1) requestAnimationFrame(animate);
-        else { orb.style.transform = ''; orb.style.opacity = ''; }
-      }
-      setTimeout(() => requestAnimationFrame(animate), delay);
-    })();
-
     // #4 - Nav logo cursor blink: pulses for ~4s then stops
     (function() {
       const logo = document.querySelector('.nav-logo');

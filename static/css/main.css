@@ -21,6 +21,9 @@
       --yellow: #fbbf24;
       --nav-bg: rgba(8, 9, 12, 0.85);
       --nav-mobile-bg: rgba(8, 9, 12, 0.97);
+      --grid-fine: rgba(0, 212, 170, 0.022);
+      --grid-major: rgba(0, 212, 170, 0.055);
+      --grid-node: rgba(0, 212, 170, 0.11);
     }
 
     :root.light {
@@ -46,6 +49,9 @@
       --yellow: #d97706;
       --nav-bg: rgba(244, 246, 249, 0.88);
       --nav-mobile-bg: rgba(244, 246, 249, 0.98);
+      --grid-fine: rgba(30, 122, 99, 0.045);
+      --grid-major: rgba(30, 122, 99, 0.09);
+      --grid-node: rgba(30, 122, 99, 0.17);
     }
 
     /* Theme toggle button */
@@ -167,38 +173,34 @@
       overflow-x: hidden;
     }
 
-    /* Subtle grid background */
+    /* Subtle blueprint grid: fine mesh, major rules, nodes at the intersections */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: 
-        linear-gradient(rgba(0, 212, 170, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 170, 0.02) 1px, transparent 1px);
-      background-size: 60px 60px;
+      background-image:
+        radial-gradient(circle, var(--grid-node) 1.5px, transparent 2px),
+        linear-gradient(var(--grid-major) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(var(--grid-fine) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+      background-size:
+        180px 180px,
+        180px 180px,
+        180px 180px,
+        36px 36px,
+        36px 36px;
+      background-position:
+        90px 90px,
+        0 0,
+        0 0,
+        0 0,
+        0 0;
+      /* concentrate the pattern up top, let it fall away toward the edges */
+      -webkit-mask-image: radial-gradient(ellipse 120% 90% at 50% 8%, #000 30%, rgba(0, 0, 0, 0.45) 70%, rgba(0, 0, 0, 0.12) 100%);
+      mask-image: radial-gradient(ellipse 120% 90% at 50% 8%, #000 30%, rgba(0, 0, 0, 0.45) 70%, rgba(0, 0, 0, 0.12) 100%);
       pointer-events: none;
       z-index: -1;
-    }
-
-    /* Glow orb effect */
-    .glow-orb {
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 212, 170, 0.28) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: -1;
-      top: -200px;
-      right: -200px;
-    }
-
-    .glow-orb-2 {
-      top: auto;
-      bottom: -300px;
-      left: -200px;
-      right: auto;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 70%);
     }
 
     /* Navigation */
